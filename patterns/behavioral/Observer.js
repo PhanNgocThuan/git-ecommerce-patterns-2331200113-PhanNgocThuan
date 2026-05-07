@@ -7,21 +7,27 @@ class OrderTracker {
     }
 
     addObserver(observer) {
-        // TODO: Add the observer to the `this.observers` array.
+        // Add the observer to the subscription list
+        this.observers.push(observer);
     }
 
     removeObserver(observer) {
-        // TODO: Remove the observer from the `this.observers` array.
+        // Filter out the specific observer to remove them from the list
+        this.observers = this.observers.filter(obs => obs !== observer);
     }
 
     notifyObservers() {
-        // TODO: Loop through all observers and call their `update` method.
-        // Pass `this.orderId` and `this.status` to the update method.
+        // Loop through all observers and call their update method
+        // Pass the relevant data (orderId and status) to each subscriber
+        this.observers.forEach(observer => {
+            observer.update(this.orderId, this.status);
+        });
     }
 
     updateStatus(newStatus) {
         this.status = newStatus;
         console.log(`Order ${this.orderId} status updated to: ${this.status}`);
+        // Trigger the broadcast whenever the status changes
         this.notifyObservers();
     }
 }
@@ -36,16 +42,16 @@ class OrderObserver {
 // Concrete Observer 1
 class EmailNotifier extends OrderObserver {
     update(orderId, status) {
-        // TODO: Log a message to the console simulating an email notification.
-        // e.g., `Email: Order [orderId] is now [status].`
+        // Simulate sending an email notification
+        console.log(`Email: Order ${orderId} is now ${status}.`);
     }
 }
 
 // Concrete Observer 2
 class DashboardNotifier extends OrderObserver {
     update(orderId, status) {
-        // TODO: Log a message to the console simulating a dashboard update.
-        // e.g., `Dashboard: Order [orderId] status updated to [status].`
+        // Simulate updating a real-time dashboard UI
+        console.log(`Dashboard: Order ${orderId} status updated to ${status}.`);
     }
 }
 
